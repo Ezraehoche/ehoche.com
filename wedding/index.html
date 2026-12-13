@@ -191,6 +191,34 @@
     letter-spacing: 0.08em;
   }
 
+  /* Photo albums */
+  .albums {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.9rem;
+    max-width: 36rem;
+    margin: 1.5rem auto 0;
+  }
+  @media (max-width: 560px) { .albums { grid-template-columns: 1fr; } }
+  .album {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--gold-soft);
+    padding: 1.4rem 1rem 1.3rem;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  a.album:hover { border-color: var(--gold); }
+  .album-name {
+    display: block;
+    font-family: 'Marcellus', 'Georgia', serif;
+    font-size: 1.25rem;
+    color: var(--burgundy);
+    margin-bottom: 0.3rem;
+  }
+  .album-code { display: block; font-size: 1rem; font-style: italic; color: var(--ink-soft); }
+  .album.soon { opacity: 0.6; }
+
   /* Details */
   .detail { margin-bottom: 1.4rem; }
   .detail .label { font-style: italic; color: var(--rose); margin-bottom: 0.1rem; }
@@ -303,21 +331,38 @@
 
   <hr class="rule">
 
-  <!-- Our photos section hidden for now; uncomment to bring it back
   <section>
     <h2>Our photos</h2>
-    <div class="gallery">
-      <figure><img src="photo1.jpg" alt="Ebere and Ezra, hands clasped behind his neck, her ring catching the light"></figure>
-      <figure><span class="soon">E &amp; E</span></figure>
-      <figure><span class="soon">E &amp; E</span></figure>
-      <figure><span class="soon">E &amp; E</span></figure>
-      <figure><span class="soon">E &amp; E</span></figure>
-      <figure><span class="soon">E &amp; E</span></figure>
+    <p class="muted">Relive the journey with us.</p>
+    <div class="albums">
+      <a class="album" href="https://elebutesamuelphotography45.pixieset.com/victoryandezra/" target="_blank" rel="noopener">
+        <span class="album-name">The Proposal</span>
+        <span class="album-code">Access code: 9981</span>
+      </a>
+      <a class="album" href="https://drive.google.com/drive/folders/1qb6IIZbJwXIt1O4m9echoyqfo24aHpIq" target="_blank" rel="noopener">
+        <span class="album-name">The Introduction</span>
+        <span class="album-code">View on Google Drive</span>
+      </a>
+      <a class="album" href="https://elebutesamuelphotography45.pixieset.com/ebereandezrapotraits/" target="_blank" rel="noopener">
+        <span class="album-name">Pre-wedding Portraits</span>
+        <span class="album-code">Access code: 9687</span>
+      </a>
+      <a class="album" href="https://drive.google.com/drive/folders/1q9oGIuUq3XiViWKXkfXyzR9ws_a6qREY?usp=sharing" target="_blank" rel="noopener">
+        <span class="album-name">The Civil Wedding</span>
+        <span class="album-code">View on Google Drive</span>
+      </a>
+      <div class="album soon">
+        <span class="album-name">The Traditional Marriage</span>
+        <span class="album-code">Loading&#8230; check back soon</span>
+      </div>
+      <div class="album soon">
+        <span class="album-name">The Church Wedding</span>
+        <span class="album-code">Loading&#8230; check back soon</span>
+      </div>
     </div>
   </section>
 
   <hr class="rule">
-  -->
 
   <section>
     <h2>The details</h2>
@@ -414,6 +459,7 @@
   (function () {
     var weddingStart = new Date('2026-12-12T00:00:00+01:00').getTime();
     var weddingEnd = new Date('2026-12-13T00:00:00+01:00').getTime();
+    var marriedAt = new Date('2026-12-12T10:00:00+01:00').getTime();
     var d = document.getElementById('cd'),
         h = document.getElementById('ch'),
         m = document.getElementById('cm'),
@@ -431,20 +477,24 @@
         m.textContent = pad(Math.floor(diff / 60000) % 60);
         s.textContent = pad(Math.floor(diff / 1000) % 60);
         setTimeout(tick, 1000);
-      } else if (now < weddingEnd) {
+      } else if (now < marriedAt) {
         head.textContent = 'The day is here';
         boxes.hidden = true;
         msg.textContent = 'Today, we say I do.';
         msg.hidden = false;
         setTimeout(tick, 60000);
       } else {
-        var days = Math.floor((now - weddingStart) / 86400000);
+        var up = now - marriedAt;
         head.textContent = 'Happily married';
-        boxes.hidden = true;
-        msg.textContent = days === 1 ? 'One day and counting.' : days + ' days and counting.';
+        d.textContent = Math.floor(up / 86400000);
+        h.textContent = pad(Math.floor(up / 3600000) % 24);
+        m.textContent = pad(Math.floor(up / 60000) % 60);
+        s.textContent = pad(Math.floor(up / 1000) % 60);
+        boxes.hidden = false;
+        msg.textContent = 'and counting \u2764';
         msg.hidden = false;
         afterWedding();
-        setTimeout(tick, 3600000);
+        setTimeout(tick, 1000);
       }
     }
 
